@@ -1,19 +1,29 @@
-Crispy Setup Loader v0.2.5 (reliability fix)
+Crispy Setup Loader 0.2.11-csp031-test
 
-Install: assettocorsa/apps/lua/crispy_setup_loader/
+The supplied screenshot confirms that v0.2.10's observer runs on CSP 0.3.1 / 4302.
+Loading was cancelled by the broad user-interaction check, before ac.loadSetup
+was called. This build removes generic mouse-click/keyboard-capture cancellation.
+The opening click or unrelated keyboard focus no longer cancels the countdown.
 
-The app is visible in the setup menu (SETUP,AUTO_RESIZE).
+Cancel auto-load this join explicitly cancels pending or future auto-loading.
+Leaving the setup screen or a manual app load still cancels a pending request.
+There is one automatic attempt after 1 second (optional 0.5); no retries.
+The setup observer and its activation remain as in 0.2.10.
 
-Auto-load runs once per game join, targeting either a remembered setup per car or generic/last.ini.
-With "Try loading immediately" enabled, it attempts a pre-menu load 1.5 seconds after joining.
-CSP documents ac.loadSetup() as working only in the setup menu, so this experimental attempt can fail.
+INSTALL: Fully close AC. Back up the old app outside apps/lua and extract the
+ZIP into the AC installation, replacing its app files. No duplicate app copies.
+Restore the backup with the game closed to roll back.
 
-Unlike v0.2.4, if the pre-menu attempt fails the app waits for the FIRST setup-screen opening,
-then tries up to three times over a short initial window. It does not retry after that window,
-so later setup changes are not overwritten. A manual setup load/save cancels auto-load.
+TEST: Remember the intended setup, enable auto-load, then restart the session.
+Open the game setup screen and wait for Auto-loaded or CSP rejected load/error.
+Do not manually choose or edit a setup in the GAME during the short countdown:
+this build does not observe game load/save events, so the pending automatic
+load can replace such a choice. Wait for it to finish or explicitly cancel it.
+Check setup values, normal Load list, save folder (not ?), and save/reload a
+uniquely named setup. Reopening must not trigger another automatic load.
 
-Manual force-load buttons remain available on the setup screen.
-The setup must be editable (not locked by the server).
-
-Important: This does NOT guarantee the setup is already applied before you click Drive.
-CSP's documented API cannot guarantee setup loading outside the setup menu.
+No menu/setup-file/list listeners, list refresh, setup saving/name-changing API
+calls or setup-file writes. Game saves are not automatically remembered: use
+Refresh list and Remember selected. Preferences/target/delay apply NEXT join.
+No in-game validation of this revision has been performed here; native CSP
+load/list/save behavior still requires the test above. If it fails, send status.
