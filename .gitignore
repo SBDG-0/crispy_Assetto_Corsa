@@ -4,3 +4,7 @@
 !/crispy_*/
 !/LICENSE
 !/README.md
+
+# Release automation
+!/.github/
+/release-artifacts/
