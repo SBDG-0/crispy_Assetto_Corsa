@@ -2,7 +2,7 @@
 
 ## Description
 
-CSP Lua apps by **SavageBulldogOG** for everyday driving, drifting, spectating, and adjusting your Assetto Corsa experience.
+CSP Lua apps by **SavageBulldog** for everyday driving, drifting, spectating, and adjusting your Assetto Corsa experience.
 
 ## Features
 
@@ -357,4 +357,4 @@ This software is provided “as is”, without warranty of any kind. You may use
 
 ---
 
-made with ❤️ by SavageBulldogOG
+made with ❤️ by SavageBulldog
