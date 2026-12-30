@@ -351,7 +351,7 @@ Quickly rejoin tagged friends using destinations supplied by the online server.
 
 ## Reuse
 
-This software is provided “as is”, without warranty of any kind. You may use, modify, and distribute it, provided you credit SavageBulldogOG and include a link to this repository.
+This software is provided “as is”, without warranty of any kind. You may use, modify, and distribute it, provided you credit SavageBulldog and include a link to this repository.
 
 [crispy_assetto_corsa](https://github.com/SBDG-0/crispy_assetto_corsa)
 
